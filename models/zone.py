@@ -1,0 +1,44 @@
+from enum import Enum
+
+class ZoneType(Enum):
+    NORMAL = "normal"
+    BLOCKED = "blocked"
+    RESTRICTED = "restricted"
+    PRIORITY = "priority"
+
+class Zone:
+    def __init__(self,
+                name: str,
+                x: int,
+                y: int,
+                z_type: ZoneType = ZoneType.NORMAL,
+                color: str | None = None,
+                max_capacity: int = 1
+        ) -> None:
+        self.__name: str = name
+        self.__x: int = x
+        self.__y: int = y
+        self.__type: ZoneType = z_type
+        self.__color: str | None = color
+        self.__max_capacity: int = max_capacity
+
+    def can_enter(self) -> bool:
+        return self.__type != ZoneType.BLOCKED
+
+    def entry_cost(self) -> int:
+        if self.__type == ZoneType.RESTRICTED:
+            return 2
+        else:
+            return 1
+
+    def is_priority(self) -> bool:
+        return self.__type == ZoneType.PRIORITY
+
+
+    # Getters
+
+    @property
+    def name(self) -> str:
+        return self.__name
+
+        
