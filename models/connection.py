@@ -4,14 +4,15 @@ class Connection:
     def __init__(self,
                  zone_a: Zone,
                  zone_b: Zone,
-                 cost: int = 1
+                 max_lc: int = 1
         ) -> None:
         self.__zone_a: Zone = zone_a
         self.__zone_b: Zone = zone_b
-        self.__cost: int = cost
+        self.__max_link_capacity: int = max_lc
 
     def key(self) -> tuple[str, str]:
-        return tuple(sorted([self.__zone_a.name, self.__zone_b.name]))
+        a, b = self.__zone_a.name, self.__zone_b.name
+        return (a, b) if a < b else (b, a)
 
     def other(self, zone: Zone) -> Zone:
         if zone.name == self.__zone_a.name:
@@ -38,5 +39,5 @@ class Connection:
         return self.__zone_b
 
     @property
-    def cost(self) -> int:
-        return self.__cost
+    def max_link_capacity(self) -> int:
+        return self.__max_link_capacity
