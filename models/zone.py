@@ -54,5 +54,19 @@ class Zone:
     @property
     def name(self) -> str:
         return self.__name
+        
+    @property
+    def max_capacity(self) -> int:
+        return self.__max_capacity
+        
+    # Setters
+    
+    @max_capacity.setter
+    def max_capacity(self, value: int) -> None:
+        if value <= 0:
+            raise ValueError(
+                "The max capacity can't be null or equal to zero"
+            )
+        self.__max_capacity = value
 
         
