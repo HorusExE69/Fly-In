@@ -1,7 +1,6 @@
 from dataclasses import dataclass, field
 
-from models.zone import Zone
-from models.connection import Connection
+from models import Zone, Connection
 
 
 @dataclass

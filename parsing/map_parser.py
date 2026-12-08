@@ -1,7 +1,6 @@
 from parsing.map_data import MapData
 from parsing.errors import ParseError
-from models.zone import Zone, ZoneType
-from models.connection import Connection
+from models import Zone, ZoneType, Connection
 
 class MapParser:
     
