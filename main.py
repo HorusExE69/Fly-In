@@ -19,7 +19,21 @@ def main() -> None:
     graph = Graph(data)
     for name, conns in graph.adjacency.items():
         print(name, "→", [c.name() for c in conns])
+        
+    for (n, c) in graph.neighbors(graph.start):
+        print(n.name, "via", c.name())
+        
+    if not graph.is_reachable():
+        print("Error: no path from start to end")
+        sys.exit(1)
 
+    path = graph.shortest_path()
+    if path:
+        print(" → ".join(z.name for z in path))
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except ValueError as e:
+        print(f"Error: {e}")
+        sys.exit(1)
