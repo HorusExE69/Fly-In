@@ -1,6 +1,7 @@
 import sys
 
 from parsing import MapParser, ParseError
+from graph import Graph
 
 
 def main() -> None:
@@ -13,7 +14,11 @@ def main() -> None:
     except (ParseError, OSError) as e:
         print(f"Error: {e}")
         sys.exit(1)
-    print(f"{data.nb_drones} drones, {len(data.zones)} zones")
+    print(f"{data.nb_drones} drones, {len(data.zones)} zones\n")
+    
+    graph = Graph(data)
+    for name, conns in graph.adjacency.items():
+        print(name, "→", [c.name() for c in conns])
 
 
 if __name__ == "__main__":
