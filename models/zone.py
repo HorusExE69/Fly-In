@@ -33,6 +33,20 @@ class Zone:
 
     def is_priority(self) -> bool:
         return self.__type == ZoneType.PRIORITY
+    
+    @staticmethod
+    def str_to_zonetype(zt: str) -> ZoneType:
+        match zt.upper():
+            case "NORMAL":
+                return ZoneType.NORMAL
+            case "BLOCKED":
+                return ZoneType.BLOCKED
+            case "RESTRICTED":
+                return ZoneType.RESTRICTED
+            case "PRIORITY":
+                return ZoneType.PRIORITY
+            case _:
+                raise ValueError("Bad zone type")
 
 
     # Getters
