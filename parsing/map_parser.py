@@ -2,12 +2,13 @@ from parsing.map_data import MapData
 from parsing.errors import ParseError
 from models import Zone, ZoneType, Connection
 
+
 class MapParser:
-    
-    def __init__(self):
+
+    def __init__(self) -> None:
         self.data: MapData = MapData()
         self.actual_line: tuple[int, str] | None = None
-    
+
     def _parse_zone(self) -> Zone:
         """Build a Zone from 'name x y [tag=value ...]'.
 
@@ -105,9 +106,9 @@ class MapParser:
         meta = self._parse_metadata(
             l_nb, content[1:], {"max_link_capacity"}
         )
-    
+
         mlc: int = 1
-    
+
         if "max_link_capacity" in meta:
             mlc = self._positive_int(
                 l_nb, "max_link_capacity", meta["max_link_capacity"]
@@ -172,8 +173,7 @@ class MapParser:
             )
         return number
 
-    
-    def parse(self, path) -> MapData:
+    def parse(self, path: str) -> MapData:
         with open(path, "r", encoding="utf-8") as fd:
             for l_nb, line in enumerate(fd, start=1):
                 line = line.split("#", 1)[0].strip()
@@ -186,7 +186,8 @@ class MapParser:
                 value = rest.strip()
                 if not self.data.nb_drones:
                     if key.strip() != "nb_drones":
-                        raise ParseError(l_nb, "first line must be 'nb_drones: <number>'")
+                        raise ParseError(
+                            l_nb, "first line must be 'nb_drones: <number>'")
                     try:
                         nb = int(value)
                     except ValueError:
@@ -253,5 +254,3 @@ class MapParser:
             self.data.add_zone(zone)
         except ValueError as e:
             raise ParseError(l_nb, str(e))
-    
-    

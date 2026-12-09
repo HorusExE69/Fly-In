@@ -1,11 +1,12 @@
 from models.zone import Zone
 
+
 class Connection:
     def __init__(self,
                  zone_a: Zone,
                  zone_b: Zone,
                  max_lc: int = 1
-        ) -> None:
+                 ) -> None:
         self.__zone_a: Zone = zone_a
         self.__zone_b: Zone = zone_b
         self.__max_link_capacity: int = max_lc
@@ -26,7 +27,8 @@ class Connection:
         return f"{self.__zone_a.name}-{self.__zone_b.name}"
 
     def connects(self, zone: Zone) -> bool:
-        return zone.name == self.__zone_a.name or zone.name == self.__zone_b.name
+        return (zone.name == self.__zone_a.name or
+                zone.name == self.__zone_b.name)
 
     # Getters
 

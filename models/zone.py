@@ -1,20 +1,22 @@
 from enum import Enum
 
+
 class ZoneType(Enum):
     NORMAL = "normal"
     BLOCKED = "blocked"
     RESTRICTED = "restricted"
     PRIORITY = "priority"
 
+
 class Zone:
     def __init__(self,
-                name: str,
-                x: int,
-                y: int,
-                z_type: ZoneType = ZoneType.NORMAL,
-                color: str | None = None,
-                max_capacity: int = 1
-        ) -> None:
+                 name: str,
+                 x: int,
+                 y: int,
+                 z_type: ZoneType = ZoneType.NORMAL,
+                 color: str | None = None,
+                 max_capacity: int = 1
+                 ) -> None:
         self.__name: str = name
         self.__x: int = x
         self.__y: int = y
@@ -33,7 +35,7 @@ class Zone:
 
     def is_priority(self) -> bool:
         return self.__type == ZoneType.PRIORITY
-    
+
     @staticmethod
     def str_to_zonetype(zt: str) -> ZoneType:
         match zt.upper():
@@ -48,19 +50,18 @@ class Zone:
             case _:
                 raise ValueError("Bad zone type")
 
-
     # Getters
 
     @property
     def name(self) -> str:
         return self.__name
-        
+
     @property
     def max_capacity(self) -> int:
         return self.__max_capacity
-        
+
     # Setters
-    
+
     @max_capacity.setter
     def max_capacity(self, value: int) -> None:
         if value <= 0:
@@ -68,5 +69,3 @@ class Zone:
                 "The max capacity can't be null or equal to zero"
             )
         self.__max_capacity = value
-
-        
