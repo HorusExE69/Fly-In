@@ -23,5 +23,4 @@ env/
 # OS
 .DS_Store
 
-# Claude
-.claude/
+map/*

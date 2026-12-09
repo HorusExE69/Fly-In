@@ -1,8 +1,12 @@
 import sys
+import pygame
 
 from parsing import MapParser, ParseError
 from graph import Graph
 from simulation import Simulation
+from display.background import Background
+from display.layout import Layout
+
 
 
 def main() -> None:
@@ -24,6 +28,12 @@ def main() -> None:
 
     for line in Simulation(graph).run():
         print(line)
+        
+    layout = Layout(list(graph.zones.values()), (1280, 800), 80)
+    bg = Background(layout, list(graph.zones.values()), (1280, 800))
+    screen = pygame.Surface((1280, 800))
+    bg.draw(screen)
+    pygame.image.save(screen, "test.png")
 
 
 if __name__ == "__main__":

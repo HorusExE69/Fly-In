@@ -1,0 +1,1143 @@
+{
+  "ambient/bird": {
+    "anchor": [
+      8,
+      6
+    ],
+    "anims": {
+      "fly": {
+        "fps": 8.0,
+        "frames": 4,
+        "loop": true,
+        "row": 0
+      }
+    },
+    "file": "ambient/bird.png",
+    "frame": [
+      16,
+      12
+    ]
+  },
+  "ambient/butterfly": {
+    "anchor": [
+      4,
+      4
+    ],
+    "anims": {
+      "blue": {
+        "fps": 12.0,
+        "frames": 4,
+        "loop": true,
+        "row": 2
+      },
+      "orange": {
+        "fps": 12.0,
+        "frames": 4,
+        "loop": true,
+        "row": 1
+      },
+      "white": {
+        "fps": 12.0,
+        "frames": 4,
+        "loop": true,
+        "row": 0
+      }
+    },
+    "file": "ambient/butterfly.png",
+    "frame": [
+      9,
+      8
+    ]
+  },
+  "ambient/cloud": {
+    "anchor": [
+      32,
+      16
+    ],
+    "anims": {
+      "idle": {
+        "fps": 0.0,
+        "frames": 1,
+        "loop": true,
+        "row": 0
+      }
+    },
+    "file": "ambient/cloud.png",
+    "frame": [
+      64,
+      32
+    ]
+  },
+  "ambient/firefly": {
+    "anchor": [
+      2,
+      2
+    ],
+    "anims": {
+      "glow": {
+        "fps": 6.0,
+        "frames": 4,
+        "loop": true,
+        "row": 0
+      }
+    },
+    "file": "ambient/firefly.png",
+    "frame": [
+      5,
+      5
+    ]
+  },
+  "ambient/flower": {
+    "anchor": [
+      8,
+      13
+    ],
+    "anims": {
+      "pink": {
+        "fps": 4.0,
+        "frames": 4,
+        "loop": true,
+        "row": 0
+      },
+      "white": {
+        "fps": 4.0,
+        "frames": 4,
+        "loop": true,
+        "row": 2
+      },
+      "yellow": {
+        "fps": 4.0,
+        "frames": 4,
+        "loop": true,
+        "row": 1
+      }
+    },
+    "file": "ambient/flower.png",
+    "frame": [
+      16,
+      16
+    ]
+  },
+  "ambient/leaf": {
+    "anchor": [
+      4,
+      4
+    ],
+    "anims": {
+      "autumn": {
+        "fps": 8.0,
+        "frames": 4,
+        "loop": true,
+        "row": 0
+      },
+      "green": {
+        "fps": 8.0,
+        "frames": 4,
+        "loop": true,
+        "row": 1
+      },
+      "petal": {
+        "fps": 8.0,
+        "frames": 4,
+        "loop": true,
+        "row": 2
+      }
+    },
+    "file": "ambient/leaf.png",
+    "frame": [
+      8,
+      8
+    ]
+  },
+  "ambient/sparkle": {
+    "anchor": [
+      3,
+      3
+    ],
+    "anims": {
+      "twinkle": {
+        "fps": 10.0,
+        "frames": 4,
+        "loop": true,
+        "row": 0
+      }
+    },
+    "file": "ambient/sparkle.png",
+    "frame": [
+      7,
+      7
+    ]
+  },
+  "ambient/tuft": {
+    "anchor": [
+      8,
+      13
+    ],
+    "anims": {
+      "sway": {
+        "fps": 4.0,
+        "frames": 4,
+        "loop": true,
+        "row": 0
+      }
+    },
+    "file": "ambient/tuft.png",
+    "frame": [
+      16,
+      16
+    ]
+  },
+  "building/bank": {
+    "anchor": [
+      36,
+      69
+    ],
+    "anims": {
+      "idle": {
+        "fps": 4.0,
+        "frames": 4,
+        "loop": true,
+        "row": 0
+      }
+    },
+    "file": "buildings/bank.png",
+    "frame": [
+      72,
+      78
+    ]
+  },
+  "building/flag_end": {
+    "anchor": [
+      36,
+      69
+    ],
+    "anims": {
+      "idle": {
+        "fps": 6.0,
+        "frames": 4,
+        "loop": true,
+        "row": 0
+      }
+    },
+    "file": "buildings/flag_end.png",
+    "frame": [
+      72,
+      78
+    ]
+  },
+  "building/flag_start": {
+    "anchor": [
+      36,
+      69
+    ],
+    "anims": {
+      "idle": {
+        "fps": 6.0,
+        "frames": 4,
+        "loop": true,
+        "row": 0
+      }
+    },
+    "file": "buildings/flag_start.png",
+    "frame": [
+      72,
+      78
+    ]
+  },
+  "building/floating_island": {
+    "anchor": [
+      36,
+      69
+    ],
+    "anims": {
+      "idle": {
+        "fps": 4.0,
+        "frames": 4,
+        "loop": true,
+        "row": 0
+      }
+    },
+    "file": "buildings/floating_island.png",
+    "frame": [
+      72,
+      78
+    ]
+  },
+  "building/mystic_forest": {
+    "anchor": [
+      36,
+      69
+    ],
+    "anims": {
+      "idle": {
+        "fps": 4.0,
+        "frames": 4,
+        "loop": true,
+        "row": 0
+      }
+    },
+    "file": "buildings/mystic_forest.png",
+    "frame": [
+      72,
+      78
+    ]
+  },
+  "building/plate": {
+    "anchor": [
+      36,
+      69
+    ],
+    "anims": {
+      "idle": {
+        "fps": 0.0,
+        "frames": 1,
+        "loop": true,
+        "row": 0
+      }
+    },
+    "file": "buildings/plate.png",
+    "frame": [
+      72,
+      78
+    ]
+  },
+  "building/ring_end": {
+    "anchor": [
+      36,
+      69
+    ],
+    "anims": {
+      "idle": {
+        "fps": 4.0,
+        "frames": 4,
+        "loop": true,
+        "row": 0
+      }
+    },
+    "file": "buildings/ring_end.png",
+    "frame": [
+      72,
+      78
+    ]
+  },
+  "building/ring_start": {
+    "anchor": [
+      36,
+      69
+    ],
+    "anims": {
+      "idle": {
+        "fps": 4.0,
+        "frames": 4,
+        "loop": true,
+        "row": 0
+      }
+    },
+    "file": "buildings/ring_start.png",
+    "frame": [
+      72,
+      78
+    ]
+  },
+  "building/saloon": {
+    "anchor": [
+      36,
+      69
+    ],
+    "anims": {
+      "idle": {
+        "fps": 4.0,
+        "frames": 4,
+        "loop": true,
+        "row": 0
+      }
+    },
+    "file": "buildings/saloon.png",
+    "frame": [
+      72,
+      78
+    ]
+  },
+  "character/archer": {
+    "anchor": [
+      20,
+      39
+    ],
+    "anims": {
+      "attack": {
+        "event": 6,
+        "fps": 12.0,
+        "frames": 9,
+        "loop": false,
+        "row": 3
+      },
+      "idle": {
+        "fps": 7.0,
+        "frames": 8,
+        "loop": true,
+        "row": 0
+      },
+      "run": {
+        "fps": 15.0,
+        "frames": 8,
+        "loop": true,
+        "row": 2
+      },
+      "walk": {
+        "fps": 10.0,
+        "frames": 8,
+        "loop": true,
+        "row": 1
+      }
+    },
+    "file": "characters/archer.png",
+    "frame": [
+      40,
+      44
+    ]
+  },
+  "character/assassin": {
+    "anchor": [
+      20,
+      39
+    ],
+    "anims": {
+      "attack": {
+        "event": 4,
+        "fps": 9.0,
+        "frames": 11,
+        "loop": false,
+        "row": 3
+      },
+      "idle": {
+        "fps": 7.0,
+        "frames": 8,
+        "loop": true,
+        "row": 0
+      },
+      "run": {
+        "fps": 15.0,
+        "frames": 8,
+        "loop": true,
+        "row": 2
+      },
+      "walk": {
+        "fps": 10.0,
+        "frames": 8,
+        "loop": true,
+        "row": 1
+      }
+    },
+    "file": "characters/assassin.png",
+    "frame": [
+      40,
+      44
+    ]
+  },
+  "character/demon": {
+    "anchor": [
+      20,
+      39
+    ],
+    "anims": {
+      "attack": {
+        "event": 9,
+        "fps": 12.0,
+        "frames": 14,
+        "loop": false,
+        "row": 3
+      },
+      "idle": {
+        "fps": 7.0,
+        "frames": 8,
+        "loop": true,
+        "row": 0
+      },
+      "run": {
+        "fps": 15.0,
+        "frames": 8,
+        "loop": true,
+        "row": 2
+      },
+      "walk": {
+        "fps": 10.0,
+        "frames": 8,
+        "loop": true,
+        "row": 1
+      }
+    },
+    "file": "characters/demon.png",
+    "frame": [
+      40,
+      44
+    ]
+  },
+  "character/fairy": {
+    "anchor": [
+      20,
+      39
+    ],
+    "anims": {
+      "attack": {
+        "event": 1,
+        "fps": 14.0,
+        "frames": 12,
+        "loop": false,
+        "row": 3
+      },
+      "idle": {
+        "fps": 7.0,
+        "frames": 8,
+        "loop": true,
+        "row": 0
+      },
+      "run": {
+        "fps": 15.0,
+        "frames": 8,
+        "loop": true,
+        "row": 2
+      },
+      "walk": {
+        "fps": 10.0,
+        "frames": 8,
+        "loop": true,
+        "row": 1
+      }
+    },
+    "file": "characters/fairy.png",
+    "frame": [
+      40,
+      44
+    ]
+  },
+  "character/fire_mage": {
+    "anchor": [
+      20,
+      39
+    ],
+    "anims": {
+      "attack": {
+        "event": 4,
+        "fps": 13.0,
+        "frames": 10,
+        "loop": false,
+        "row": 3
+      },
+      "idle": {
+        "fps": 7.0,
+        "frames": 8,
+        "loop": true,
+        "row": 0
+      },
+      "run": {
+        "fps": 15.0,
+        "frames": 8,
+        "loop": true,
+        "row": 2
+      },
+      "walk": {
+        "fps": 10.0,
+        "frames": 8,
+        "loop": true,
+        "row": 1
+      }
+    },
+    "file": "characters/fire_mage.png",
+    "frame": [
+      40,
+      44
+    ]
+  },
+  "character/gravity_berserker": {
+    "anchor": [
+      20,
+      39
+    ],
+    "anims": {
+      "attack": {
+        "event": 4,
+        "fps": 11.0,
+        "frames": 11,
+        "loop": false,
+        "row": 3
+      },
+      "idle": {
+        "fps": 7.0,
+        "frames": 8,
+        "loop": true,
+        "row": 0
+      },
+      "run": {
+        "fps": 15.0,
+        "frames": 8,
+        "loop": true,
+        "row": 2
+      },
+      "walk": {
+        "fps": 10.0,
+        "frames": 8,
+        "loop": true,
+        "row": 1
+      }
+    },
+    "file": "characters/gravity_berserker.png",
+    "frame": [
+      40,
+      44
+    ]
+  },
+  "character/ice_mage": {
+    "anchor": [
+      20,
+      39
+    ],
+    "anims": {
+      "attack": {
+        "event": 4,
+        "fps": 13.0,
+        "frames": 10,
+        "loop": false,
+        "row": 3
+      },
+      "idle": {
+        "fps": 7.0,
+        "frames": 8,
+        "loop": true,
+        "row": 0
+      },
+      "run": {
+        "fps": 15.0,
+        "frames": 8,
+        "loop": true,
+        "row": 2
+      },
+      "walk": {
+        "fps": 10.0,
+        "frames": 8,
+        "loop": true,
+        "row": 1
+      }
+    },
+    "file": "characters/ice_mage.png",
+    "frame": [
+      40,
+      44
+    ]
+  },
+  "character/knight": {
+    "anchor": [
+      20,
+      39
+    ],
+    "anims": {
+      "attack": {
+        "event": 2,
+        "fps": 14.0,
+        "frames": 9,
+        "loop": false,
+        "row": 3
+      },
+      "idle": {
+        "fps": 7.0,
+        "frames": 8,
+        "loop": true,
+        "row": 0
+      },
+      "run": {
+        "fps": 15.0,
+        "frames": 8,
+        "loop": true,
+        "row": 2
+      },
+      "walk": {
+        "fps": 10.0,
+        "frames": 8,
+        "loop": true,
+        "row": 1
+      }
+    },
+    "file": "characters/knight.png",
+    "frame": [
+      40,
+      44
+    ]
+  },
+  "character/monk": {
+    "anchor": [
+      20,
+      39
+    ],
+    "anims": {
+      "attack": {
+        "event": 1,
+        "fps": 18.0,
+        "frames": 12,
+        "loop": false,
+        "row": 3
+      },
+      "idle": {
+        "fps": 7.0,
+        "frames": 8,
+        "loop": true,
+        "row": 0
+      },
+      "run": {
+        "fps": 15.0,
+        "frames": 8,
+        "loop": true,
+        "row": 2
+      },
+      "walk": {
+        "fps": 10.0,
+        "frames": 8,
+        "loop": true,
+        "row": 1
+      }
+    },
+    "file": "characters/monk.png",
+    "frame": [
+      40,
+      44
+    ]
+  },
+  "character/nature_mage": {
+    "anchor": [
+      20,
+      39
+    ],
+    "anims": {
+      "attack": {
+        "event": 3,
+        "fps": 11.0,
+        "frames": 10,
+        "loop": false,
+        "row": 3
+      },
+      "idle": {
+        "fps": 7.0,
+        "frames": 8,
+        "loop": true,
+        "row": 0
+      },
+      "run": {
+        "fps": 15.0,
+        "frames": 8,
+        "loop": true,
+        "row": 2
+      },
+      "walk": {
+        "fps": 10.0,
+        "frames": 8,
+        "loop": true,
+        "row": 1
+      }
+    },
+    "file": "characters/nature_mage.png",
+    "frame": [
+      40,
+      44
+    ]
+  },
+  "character/psychic_mage": {
+    "anchor": [
+      20,
+      39
+    ],
+    "anims": {
+      "attack": {
+        "event": 3,
+        "fps": 12.0,
+        "frames": 11,
+        "loop": false,
+        "row": 3
+      },
+      "idle": {
+        "fps": 7.0,
+        "frames": 8,
+        "loop": true,
+        "row": 0
+      },
+      "run": {
+        "fps": 15.0,
+        "frames": 8,
+        "loop": true,
+        "row": 2
+      },
+      "walk": {
+        "fps": 10.0,
+        "frames": 8,
+        "loop": true,
+        "row": 1
+      }
+    },
+    "file": "characters/psychic_mage.png",
+    "frame": [
+      40,
+      44
+    ]
+  },
+  "character/sheriff": {
+    "anchor": [
+      20,
+      39
+    ],
+    "anims": {
+      "attack": {
+        "event": 3,
+        "fps": 16.0,
+        "frames": 11,
+        "loop": false,
+        "row": 3
+      },
+      "idle": {
+        "fps": 7.0,
+        "frames": 8,
+        "loop": true,
+        "row": 0
+      },
+      "run": {
+        "fps": 15.0,
+        "frames": 8,
+        "loop": true,
+        "row": 2
+      },
+      "walk": {
+        "fps": 10.0,
+        "frames": 8,
+        "loop": true,
+        "row": 1
+      }
+    },
+    "file": "characters/sheriff.png",
+    "frame": [
+      40,
+      44
+    ]
+  },
+  "character/stone_mage": {
+    "anchor": [
+      20,
+      39
+    ],
+    "anims": {
+      "attack": {
+        "event": 1,
+        "fps": 12.0,
+        "frames": 15,
+        "loop": false,
+        "row": 3
+      },
+      "idle": {
+        "fps": 7.0,
+        "frames": 8,
+        "loop": true,
+        "row": 0
+      },
+      "run": {
+        "fps": 15.0,
+        "frames": 8,
+        "loop": true,
+        "row": 2
+      },
+      "walk": {
+        "fps": 10.0,
+        "frames": 8,
+        "loop": true,
+        "row": 1
+      }
+    },
+    "file": "characters/stone_mage.png",
+    "frame": [
+      40,
+      44
+    ]
+  },
+  "character/storm_mage": {
+    "anchor": [
+      20,
+      39
+    ],
+    "anims": {
+      "attack": {
+        "event": 3,
+        "fps": 12.0,
+        "frames": 11,
+        "loop": false,
+        "row": 3
+      },
+      "idle": {
+        "fps": 7.0,
+        "frames": 8,
+        "loop": true,
+        "row": 0
+      },
+      "run": {
+        "fps": 15.0,
+        "frames": 8,
+        "loop": true,
+        "row": 2
+      },
+      "walk": {
+        "fps": 10.0,
+        "frames": 8,
+        "loop": true,
+        "row": 1
+      }
+    },
+    "file": "characters/storm_mage.png",
+    "frame": [
+      40,
+      44
+    ]
+  },
+  "character/time_berserker": {
+    "anchor": [
+      20,
+      39
+    ],
+    "anims": {
+      "attack": {
+        "event": 3,
+        "fps": 10.0,
+        "frames": 12,
+        "loop": false,
+        "row": 3
+      },
+      "idle": {
+        "fps": 7.0,
+        "frames": 8,
+        "loop": true,
+        "row": 0
+      },
+      "run": {
+        "fps": 15.0,
+        "frames": 8,
+        "loop": true,
+        "row": 2
+      },
+      "walk": {
+        "fps": 10.0,
+        "frames": 8,
+        "loop": true,
+        "row": 1
+      }
+    },
+    "file": "characters/time_berserker.png",
+    "frame": [
+      40,
+      44
+    ]
+  },
+  "character/valkyrie": {
+    "anchor": [
+      20,
+      39
+    ],
+    "anims": {
+      "attack": {
+        "event": 2,
+        "fps": 10.0,
+        "frames": 11,
+        "loop": false,
+        "row": 3
+      },
+      "idle": {
+        "fps": 7.0,
+        "frames": 8,
+        "loop": true,
+        "row": 0
+      },
+      "run": {
+        "fps": 15.0,
+        "frames": 8,
+        "loop": true,
+        "row": 2
+      },
+      "walk": {
+        "fps": 10.0,
+        "frames": 8,
+        "loop": true,
+        "row": 1
+      }
+    },
+    "file": "characters/valkyrie.png",
+    "frame": [
+      40,
+      44
+    ]
+  },
+  "character/wind_mage": {
+    "anchor": [
+      20,
+      39
+    ],
+    "anims": {
+      "attack": {
+        "event": 2,
+        "fps": 14.0,
+        "frames": 12,
+        "loop": false,
+        "row": 3
+      },
+      "idle": {
+        "fps": 7.0,
+        "frames": 8,
+        "loop": true,
+        "row": 0
+      },
+      "run": {
+        "fps": 15.0,
+        "frames": 8,
+        "loop": true,
+        "row": 2
+      },
+      "walk": {
+        "fps": 10.0,
+        "frames": 8,
+        "loop": true,
+        "row": 1
+      }
+    },
+    "file": "characters/wind_mage.png",
+    "frame": [
+      40,
+      44
+    ]
+  },
+  "ground/cobble": {
+    "anchor": [
+      0,
+      0
+    ],
+    "anims": {
+      "idle": {
+        "fps": 0.0,
+        "frames": 1,
+        "loop": true,
+        "row": 0
+      }
+    },
+    "file": "ground/cobble.png",
+    "frame": [
+      32,
+      32
+    ]
+  },
+  "ground/dirt": {
+    "anchor": [
+      0,
+      0
+    ],
+    "anims": {
+      "idle": {
+        "fps": 0.0,
+        "frames": 1,
+        "loop": true,
+        "row": 0
+      }
+    },
+    "file": "ground/dirt.png",
+    "frame": [
+      32,
+      32
+    ]
+  },
+  "ground/grass": {
+    "anchor": [
+      0,
+      0
+    ],
+    "anims": {
+      "variants": {
+        "fps": 0.0,
+        "frames": 6,
+        "loop": true,
+        "row": 0
+      }
+    },
+    "file": "ground/grass.png",
+    "frame": [
+      16,
+      16
+    ]
+  },
+  "scenery/deco": {
+    "anchor": [
+      8,
+      13
+    ],
+    "anims": {
+      "berry_bush": {
+        "fps": 0.0,
+        "frames": 1,
+        "loop": true,
+        "row": 7
+      },
+      "bush": {
+        "fps": 0.0,
+        "frames": 1,
+        "loop": true,
+        "row": 6
+      },
+      "flower_blue": {
+        "fps": 0.0,
+        "frames": 1,
+        "loop": true,
+        "row": 2
+      },
+      "flower_red": {
+        "fps": 0.0,
+        "frames": 1,
+        "loop": true,
+        "row": 0
+      },
+      "flower_yellow": {
+        "fps": 0.0,
+        "frames": 1,
+        "loop": true,
+        "row": 1
+      },
+      "mushroom": {
+        "fps": 0.0,
+        "frames": 1,
+        "loop": true,
+        "row": 5
+      },
+      "pebbles": {
+        "fps": 0.0,
+        "frames": 1,
+        "loop": true,
+        "row": 10
+      },
+      "rock_big": {
+        "fps": 0.0,
+        "frames": 1,
+        "loop": true,
+        "row": 4
+      },
+      "rock_small": {
+        "fps": 0.0,
+        "frames": 1,
+        "loop": true,
+        "row": 3
+      },
+      "stump": {
+        "fps": 0.0,
+        "frames": 1,
+        "loop": true,
+        "row": 8
+      },
+      "tuft": {
+        "fps": 0.0,
+        "frames": 1,
+        "loop": true,
+        "row": 9
+      }
+    },
+    "file": "scenery/deco.png",
+    "frame": [
+      16,
+      16
+    ]
+  }
+}

@@ -57,6 +57,14 @@ class Zone:
         return self.__name
 
     @property
+    def x(self) -> int:
+        return self.__x
+
+    @property
+    def y(self) -> int:
+        return self.__y
+
+    @property
     def max_capacity(self) -> int:
         return self.__max_capacity
 
