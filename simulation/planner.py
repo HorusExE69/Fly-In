@@ -19,7 +19,8 @@ class Planner:
         self.__counter: int
     
     def plan_drone(self, drone: Drone) -> None:
-        pass
+        end_state, prev = self._search()
+        drone.plan = self._build_plan(end_state, prev)
         
         
     def _push(
@@ -67,4 +68,30 @@ class Planner:
         raise RuntimeError("no plan found for this drone")
 
     def _build_plan(self, end_state: State, prev: Prev) -> list[Zone | Connection]:
-        pass
+        steps: list[tuple[State, State, Connection | None]] = []
+        cur: State = end_state
+        while cur in prev:
+            parent, conn = prev[cur]
+            steps.append((parent, cur, conn))
+            cur = parent
+        steps.reverse()
+        
+        plan: list[Zone | Connection] = [self.__graph.start]
+        
+        for (parent, cur, conn) in steps:
+            p_turn = parent[1]
+            name, c_turn = cur
+            zone = self.__graph.zones[name]
+            
+            if conn is None:
+                pass          
+            elif c_turn - p_turn == 1:
+                self.__table.reserve_link(conn, c_turn)
+            else:
+                self.__table.reserve_link(conn, p_turn + 1)
+                plan.append(conn)
+            
+            self.__table.reserve_zone(zone, c_turn)
+            plan.append(zone)
+        
+        return plan
