@@ -5,7 +5,7 @@ from models.connection import Connection
 class Drone:
     def __init__(self, drone_id: int) -> None:
         self.__plan: list[Zone | Connection] = []
-        self.__id: int = drone_id
+        self.__d_id: int = drone_id
 
     def arrival_turn(self) -> int:
         return len(self.__plan) - 1
@@ -17,7 +17,7 @@ class Drone:
         now = self.__plan[turn]
         if now is bef:
             return None
-        name: str = ""
+        name: str
         if isinstance(now, Zone):
             name = now.name
         else:
@@ -36,8 +36,8 @@ class Drone:
 
     @property
     def label(self) -> str:
-        return f"D{self.__id}"
+        return f"D{self.__d_id}"
 
     @property
     def id(self) -> int:
-        return self.__id
+        return self.__d_id
