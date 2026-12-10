@@ -16,7 +16,8 @@
     "frame": [
       16,
       12
-    ]
+    ],
+    "res": 1
   },
   "ambient/butterfly": {
     "anchor": [
@@ -47,7 +48,8 @@
     "frame": [
       9,
       8
-    ]
+    ],
+    "res": 1
   },
   "ambient/cloud": {
     "anchor": [
@@ -66,7 +68,8 @@
     "frame": [
       64,
       32
-    ]
+    ],
+    "res": 1
   },
   "ambient/firefly": {
     "anchor": [
@@ -85,7 +88,8 @@
     "frame": [
       5,
       5
-    ]
+    ],
+    "res": 1
   },
   "ambient/flower": {
     "anchor": [
@@ -116,7 +120,8 @@
     "frame": [
       16,
       16
-    ]
+    ],
+    "res": 1
   },
   "ambient/leaf": {
     "anchor": [
@@ -147,7 +152,8 @@
     "frame": [
       8,
       8
-    ]
+    ],
+    "res": 1
   },
   "ambient/sparkle": {
     "anchor": [
@@ -166,7 +172,8 @@
     "frame": [
       7,
       7
-    ]
+    ],
+    "res": 1
   },
   "ambient/tuft": {
     "anchor": [
@@ -185,7 +192,8 @@
     "frame": [
       16,
       16
-    ]
+    ],
+    "res": 1
   },
   "building/bank": {
     "anchor": [
@@ -204,7 +212,28 @@
     "frame": [
       72,
       78
-    ]
+    ],
+    "res": 1
+  },
+  "building/castle": {
+    "anchor": [
+      36,
+      69
+    ],
+    "anims": {
+      "idle": {
+        "fps": 4.0,
+        "frames": 4,
+        "loop": true,
+        "row": 0
+      }
+    },
+    "file": "buildings/castle.png",
+    "frame": [
+      72,
+      78
+    ],
+    "res": 1
   },
   "building/flag_end": {
     "anchor": [
@@ -223,7 +252,8 @@
     "frame": [
       72,
       78
-    ]
+    ],
+    "res": 1
   },
   "building/flag_start": {
     "anchor": [
@@ -242,7 +272,8 @@
     "frame": [
       72,
       78
-    ]
+    ],
+    "res": 1
   },
   "building/floating_island": {
     "anchor": [
@@ -261,7 +292,8 @@
     "frame": [
       72,
       78
-    ]
+    ],
+    "res": 1
   },
   "building/mystic_forest": {
     "anchor": [
@@ -280,7 +312,8 @@
     "frame": [
       72,
       78
-    ]
+    ],
+    "res": 1
   },
   "building/plate": {
     "anchor": [
@@ -299,7 +332,8 @@
     "frame": [
       72,
       78
-    ]
+    ],
+    "res": 1
   },
   "building/ring_end": {
     "anchor": [
@@ -318,7 +352,8 @@
     "frame": [
       72,
       78
-    ]
+    ],
+    "res": 1
   },
   "building/ring_start": {
     "anchor": [
@@ -337,7 +372,28 @@
     "frame": [
       72,
       78
-    ]
+    ],
+    "res": 1
+  },
+  "building/ruins": {
+    "anchor": [
+      36,
+      69
+    ],
+    "anims": {
+      "idle": {
+        "fps": 4.0,
+        "frames": 4,
+        "loop": true,
+        "row": 0
+      }
+    },
+    "file": "buildings/ruins.png",
+    "frame": [
+      72,
+      78
+    ],
+    "res": 1
   },
   "building/saloon": {
     "anchor": [
@@ -356,7 +412,48 @@
     "frame": [
       72,
       78
-    ]
+    ],
+    "res": 1
+  },
+  "building/tavern": {
+    "anchor": [
+      36,
+      69
+    ],
+    "anims": {
+      "idle": {
+        "fps": 4.0,
+        "frames": 4,
+        "loop": true,
+        "row": 0
+      }
+    },
+    "file": "buildings/tavern.png",
+    "frame": [
+      72,
+      78
+    ],
+    "res": 1
+  },
+  "building/windmill": {
+    "anchor": [
+      36,
+      69
+    ],
+    "anims": {
+      "idle": {
+        "fps": 4.0,
+        "frames": 4,
+        "loop": true,
+        "row": 0
+      }
+    },
+    "file": "buildings/windmill.png",
+    "frame": [
+      72,
+      78
+    ],
+    "res": 1
   },
   "character/archer": {
     "anchor": [
@@ -394,7 +491,8 @@
     "frame": [
       40,
       44
-    ]
+    ],
+    "res": 1
   },
   "character/assassin": {
     "anchor": [
@@ -432,7 +530,47 @@
     "frame": [
       40,
       44
-    ]
+    ],
+    "res": 1
+  },
+  "character/creator": {
+    "anchor": [
+      20,
+      39
+    ],
+    "anims": {
+      "attack": {
+        "event": 3,
+        "fps": 10.0,
+        "frames": 13,
+        "loop": false,
+        "row": 3
+      },
+      "idle": {
+        "fps": 7.0,
+        "frames": 8,
+        "loop": true,
+        "row": 0
+      },
+      "run": {
+        "fps": 15.0,
+        "frames": 8,
+        "loop": true,
+        "row": 2
+      },
+      "walk": {
+        "fps": 10.0,
+        "frames": 8,
+        "loop": true,
+        "row": 1
+      }
+    },
+    "file": "characters/creator.png",
+    "frame": [
+      120,
+      132
+    ],
+    "res": 3
   },
   "character/demon": {
     "anchor": [
@@ -470,7 +608,8 @@
     "frame": [
       40,
       44
-    ]
+    ],
+    "res": 1
   },
   "character/fairy": {
     "anchor": [
@@ -508,7 +647,8 @@
     "frame": [
       40,
       44
-    ]
+    ],
+    "res": 1
   },
   "character/fire_mage": {
     "anchor": [
@@ -546,7 +686,8 @@
     "frame": [
       40,
       44
-    ]
+    ],
+    "res": 1
   },
   "character/gravity_berserker": {
     "anchor": [
@@ -584,7 +725,8 @@
     "frame": [
       40,
       44
-    ]
+    ],
+    "res": 1
   },
   "character/ice_mage": {
     "anchor": [
@@ -622,7 +764,8 @@
     "frame": [
       40,
       44
-    ]
+    ],
+    "res": 1
   },
   "character/knight": {
     "anchor": [
@@ -660,7 +803,8 @@
     "frame": [
       40,
       44
-    ]
+    ],
+    "res": 1
   },
   "character/monk": {
     "anchor": [
@@ -698,7 +842,8 @@
     "frame": [
       40,
       44
-    ]
+    ],
+    "res": 1
   },
   "character/nature_mage": {
     "anchor": [
@@ -736,7 +881,8 @@
     "frame": [
       40,
       44
-    ]
+    ],
+    "res": 1
   },
   "character/psychic_mage": {
     "anchor": [
@@ -774,7 +920,8 @@
     "frame": [
       40,
       44
-    ]
+    ],
+    "res": 1
   },
   "character/sheriff": {
     "anchor": [
@@ -812,7 +959,8 @@
     "frame": [
       40,
       44
-    ]
+    ],
+    "res": 1
   },
   "character/stone_mage": {
     "anchor": [
@@ -850,7 +998,8 @@
     "frame": [
       40,
       44
-    ]
+    ],
+    "res": 1
   },
   "character/storm_mage": {
     "anchor": [
@@ -888,7 +1037,8 @@
     "frame": [
       40,
       44
-    ]
+    ],
+    "res": 1
   },
   "character/time_berserker": {
     "anchor": [
@@ -926,7 +1076,8 @@
     "frame": [
       40,
       44
-    ]
+    ],
+    "res": 1
   },
   "character/valkyrie": {
     "anchor": [
@@ -964,7 +1115,8 @@
     "frame": [
       40,
       44
-    ]
+    ],
+    "res": 1
   },
   "character/wind_mage": {
     "anchor": [
@@ -1002,7 +1154,8 @@
     "frame": [
       40,
       44
-    ]
+    ],
+    "res": 1
   },
   "ground/cobble": {
     "anchor": [
@@ -1021,7 +1174,8 @@
     "frame": [
       32,
       32
-    ]
+    ],
+    "res": 1
   },
   "ground/dirt": {
     "anchor": [
@@ -1040,7 +1194,8 @@
     "frame": [
       32,
       32
-    ]
+    ],
+    "res": 1
   },
   "ground/grass": {
     "anchor": [
@@ -1059,7 +1214,8 @@
     "frame": [
       16,
       16
-    ]
+    ],
+    "res": 1
   },
   "scenery/deco": {
     "anchor": [
@@ -1138,6 +1294,7 @@
     "frame": [
       16,
       16
-    ]
+    ],
+    "res": 1
   }
 }
