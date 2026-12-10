@@ -24,7 +24,7 @@ env/
 .DS_Store
 
 map/*
-
+generator/*
 
 test.png
 test_bg.py
