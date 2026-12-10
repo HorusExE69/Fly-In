@@ -1,5 +1,16 @@
 import sys
-import pygame
+# from warnings import filterwarnings
+# from os import environ
+# environ['PYGAME_HIDE_SUPPORT_PROMPT'] = '1'
+
+# filterwarnings(
+#     "ignore",
+#     message=".*pkg_resources is deprecated as an API.*",
+#     category=UserWarning
+# )
+
+# import pygame
+
 
 from parsing import MapParser, ParseError
 from graph import Graph
@@ -28,12 +39,6 @@ def main() -> None:
 
     for line in Simulation(graph).run():
         print(line)
-        
-    layout = Layout(list(graph.zones.values()), (1280, 800), 80)
-    bg = Background(layout, list(graph.zones.values()), (1280, 800))
-    screen = pygame.Surface((1280, 800))
-    bg.draw(screen)
-    pygame.image.save(screen, "test.png")
 
 
 if __name__ == "__main__":
