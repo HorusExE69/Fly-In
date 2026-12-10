@@ -26,3 +26,9 @@ class Simulation:
             lines.append(" ".join(moves))
 
         return lines
+        
+    # Getters
+        
+    @property
+    def drones(self) -> list[Drone]:
+        return self.__drones

@@ -12,6 +12,7 @@ class Graph:
         self.__start: Zone = data.start
         self.__end: Zone = data.end
         self.__nb_drones: int = data.nb_drones
+        self.__connection: list[Connection] = data.connections
         self.__adjacency: dict[str, list[Connection]] = {}
 
         for name in self.__zones:
@@ -96,3 +97,7 @@ class Graph:
     @property
     def adjacency(self) -> dict[str, list[Connection]]:
         return self.__adjacency
+    
+    @property
+    def connections(self) -> list[Connection]:
+        return self.__connection
