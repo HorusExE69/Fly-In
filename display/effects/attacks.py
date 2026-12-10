@@ -812,6 +812,75 @@ class DemonImpact(Effect):
                       Blend.ALPHA, k)
 
 
+class RustLines(Effect):
+    """Random lines of Rust code pouring out of an open mouth."""
+
+    DURATION = 2.0
+    EMIT = 1.1
+    LIFE = 0.9
+    MOUTH = (4.0, -11.0)
+    LINES = (
+        "fn main() {", "let mut drone = Drone::new();",
+        "impl Planner for Graph {", "unsafe { *ptr = 42; }", ".unwrap()",
+        "Box<dyn Error>", "match zone { Some(z) => z, None => panic!() }",
+        "#[derive(Debug, Clone)]", "&'a mut self", "Result<(), String>",
+        "cargo run --release", "error[E0382]: borrow of moved value",
+        "Option<Vec<Rc<RefCell<Node>>>>", "println!(\"blazingly fast\");",
+        "use std::collections::HashMap;", "loop { break 'outer; }",
+        "#![forbid(unsafe_code)]", "let _ = tx.send(drone)?;",
+    )
+    COLORS = ((222, 99, 52), (255, 255, 255), (247, 168, 115),
+              (255, 214, 102))
+
+    def __init__(self, owner: Owner, scale: int, color: Color) -> None:
+        """Prepare the font; lines are spawned over time."""
+        super().__init__(owner, scale, color)
+        self.__font: pygame.font.Font = pygame.font.Font(None, 8 + 5 * scale)
+        self.__lines: list[list[float]] = []
+        self.__images: list[pygame.Surface] = []
+
+    def _step(self, dt: float) -> None:
+        if self._age < self.EMIT:
+            for _ in range(self._every(dt, 0.07)):
+                text = self._rng.choice(self.LINES)
+                color = self._rng.choice(self.COLORS)
+                x, y = self._owner.anchor()
+                s = self._scale
+                x += self.MOUTH[0] * self._facing * s
+                y += (self.MOUTH[1] + self._rand(-4, 4)) * s
+                a = math.radians(self._rand(-40, 25))
+                v = self._rand(60, 120) * s
+                self.__lines.append([x, y, math.cos(a) * v * self._facing,
+                                     math.sin(a) * v, 0.0])
+                self.__images.append(self._text(text, color))
+        keep: list[int] = []
+        for i, line in enumerate(self.__lines):
+            line[0] += line[2] * dt
+            line[1] += line[3] * dt
+            line[4] += dt
+            if line[4] < self.LIFE:
+                keep.append(i)
+        self.__lines = [self.__lines[i] for i in keep]
+        self.__images = [self.__images[i] for i in keep]
+
+    def _text(self, text: str, color: Color) -> pygame.Surface:
+        """Rendered line with a dark drop shadow."""
+        front = self.__font.render(text, True, color)
+        back = self.__font.render(text, True, (20, 16, 24))
+        d = max(1, self._scale // 2)
+        out = pygame.Surface((front.get_width() + d, front.get_height() + d),
+                             pygame.SRCALPHA)
+        out.blit(back, (d, d))
+        out.blit(front, (0, 0))
+        return out
+
+    def _render(self, surface: pygame.Surface) -> None:
+        for (x, y, _, _, age), img in zip(self.__lines, self.__images):
+            img.set_alpha(int(255 * (1 - age / self.LIFE)))
+            left = x if self._facing > 0 else x - img.get_width()
+            surface.blit(img, (int(left), int(y - img.get_height() / 2)))
+
+
 EFFECTS: dict[EffectKind, type[Effect]] = {
     EffectKind.ICE: IceWave,
     EffectKind.FIRE: Fireball,
@@ -830,6 +899,7 @@ EFFECTS: dict[EffectKind, type[Effect]] = {
     EffectKind.ARROW: MagicArrow,
     EffectKind.LIGHT: LightBarrage,
     EffectKind.DEMON: DemonImpact,
+    EffectKind.RUST: RustLines,
 }
 
 

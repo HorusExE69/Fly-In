@@ -148,21 +148,25 @@ class Preview:
 
     def _build_buildings(self) -> None:
         """The four buildings plus the start and end variants."""
-        cell_w = self.WIDTH // 6
+        cell_w = self.WIDTH // 5
         items = [
-            (BuildingKind.SALOON, (90, 170, 90), Role.NONE,
-             "Saloon (normal)"),
-            (BuildingKind.BANK, (230, 200, 80), Role.NONE,
-             "Banque (priority)"),
+            (BuildingKind.SALOON, (90, 170, 90), Role.NONE, "Saloon"),
+            (BuildingKind.BANK, (230, 200, 80), Role.NONE, "Banque"),
+            (BuildingKind.WINDMILL, (150, 190, 90), Role.NONE, "Moulin"),
+            (BuildingKind.TAVERN, (200, 140, 90), Role.NONE, "Taverne"),
+            (BuildingKind.RUINS, (130, 130, 150), Role.NONE, "Ruines"),
+            (BuildingKind.CASTLE, (230, 200, 80), Role.NONE,
+             "Chateau (priority)"),
             (BuildingKind.FLOATING_ISLAND, (90, 140, 220), Role.NONE,
-             "Ile flottante (restricted)"),
+             "Ile (restricted)"),
             (BuildingKind.MYSTIC_FOREST, (120, 90, 160), Role.NONE,
-             "Foret mystique (blocked)"),
+             "Foret (blocked)"),
             (BuildingKind.SALOON, (80, 200, 230), Role.START, "start_hub"),
-            (BuildingKind.BANK, (240, 120, 60), Role.END, "end_hub"),
+            (BuildingKind.TAVERN, (240, 120, 60), Role.END, "end_hub"),
         ]
         for i, (kind, color, role, label) in enumerate(items):
-            pos = (cell_w * i + cell_w / 2, self.HEIGHT - 62)
+            pos = (cell_w * (i % 5) + cell_w / 2 - 50,
+                   self.HEIGHT - 218 + 168 * (i // 5))
             self.__buildings.append(
                 (BuildingSprite(kind, color, pos, BUILDING_SCALE, role),
                  label))
@@ -295,7 +299,7 @@ class Preview:
         screen = self.__screen
         for b, label in self.__buildings:
             b.draw(screen)
-            self._label(label, (b.pos[0], b.pos[1] + 22))
+            self._label(label, (b.pos[0] + 110, b.pos[1] - 10))
         walkers = self._sorted()
         for w in walkers:
             w.sprite.draw_shadow(screen)

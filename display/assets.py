@@ -35,6 +35,7 @@ class SheetInfo:
     height: int
     anchor: tuple[int, int]
     anims: dict[str, AnimInfo]
+    res: int = 1
 
 
 def _int(data: dict[str, object], key: str) -> int:
@@ -114,8 +115,11 @@ class AssetLibrary:
                 event if isinstance(event, int) else None,
             )
         w, h = _pair(data, "frame")
+        res = data.get("res", 1)
+        if not isinstance(res, int) or res < 1:
+            raise AssetError(f"manifest: bad res in '{name}'")
         return SheetInfo(str(data["file"]), w, h, _pair(data, "anchor"),
-                         anims)
+                         anims, res)
 
     def sheet(self, name: str) -> SheetInfo:
         """Information about a sheet.
@@ -175,9 +179,13 @@ class AssetLibrary:
                 frame.fill((*tint, 255), special_flags=pygame.BLEND_RGBA_MULT)
             if flip:
                 frame = pygame.transform.flip(frame, True, False)
-            if scale != 1:
-                frame = pygame.transform.scale(
-                    frame, (info.width * scale, info.height * scale))
+            if scale != info.res:
+                size = (info.width * scale // info.res,
+                        info.height * scale // info.res)
+                if info.res > 1:
+                    frame = pygame.transform.smoothscale(frame, size)
+                else:
+                    frame = pygame.transform.scale(frame, size)
             out.append(frame)
         self.__frames[key] = out
         return out

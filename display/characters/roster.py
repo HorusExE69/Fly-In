@@ -162,9 +162,20 @@ ROSTER: tuple[CharacterSpec, ...] = (
         Extra.BAT_WINGS, (90, 35, 70),
         AttackStyle.DIVE, EffectKind.DEMON,
     ),
+    CharacterSpec(
+        "creator", "Le Createur",
+        (230, 190, 165), (70, 50, 40), (70, 90, 80),
+        Outfit.TUNIC, (45, 45, 55), (222, 99, 52), (30, 30, 36),
+        HeadGear.PORTRAIT, (70, 50, 40),
+        WeaponKind.FISTS, (230, 190, 165), (222, 99, 52),
+        Extra.NONE, (0, 0, 0),
+        AttackStyle.SCREAM, EffectKind.RUST,
+        portrait="generator/portraits/creator.png", weight=1,
+    ),
 )
 
 
 def random_spec(rng: random.Random | None = None) -> CharacterSpec:
-    """Pick one character at random from the roster."""
-    return (rng or random).choice(ROSTER)
+    """Pick one character at random, following each spec's weight."""
+    weights = [spec.weight for spec in ROSTER]
+    return (rng or random).choices(ROSTER, weights)[0]

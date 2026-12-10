@@ -4,6 +4,7 @@ A building is drawn as stacked layers sharing one anchor:
 plate (tinted with the zone color), start/end ring, building, flag.
 """
 
+import zlib
 from enum import Enum
 
 import pygame
@@ -20,6 +21,16 @@ class BuildingKind(Enum):
     BANK = "bank"
     FLOATING_ISLAND = "floating_island"
     MYSTIC_FOREST = "mystic_forest"
+    CASTLE = "castle"
+    WINDMILL = "windmill"
+    TAVERN = "tavern"
+    RUINS = "ruins"
+
+
+NORMAL_KINDS: tuple[BuildingKind, ...] = (
+    BuildingKind.SALOON, BuildingKind.BANK, BuildingKind.WINDMILL,
+    BuildingKind.TAVERN, BuildingKind.RUINS,
+)
 
 
 class Role(Enum):
@@ -30,22 +41,24 @@ class Role(Enum):
     END = "end"
 
 
-def kind_for_zone(zone_type: ZoneType) -> BuildingKind:
-    """Pick the building matching a zone type.
+def kind_for_zone(zone_type: ZoneType, name: str = "") -> BuildingKind:
+    """Pick the building matching a zone.
 
-    normal -> saloon, priority -> bank (the place everyone wants to
-    go), restricted -> floating island (hard to reach, 2 turns),
-    blocked -> mystic forest (nobody gets through).
+    priority -> castle, restricted -> floating island (hard to reach,
+    2 turns), blocked -> mystic forest (nobody gets through). Normal
+    zones get one of NORMAL_KINDS, chosen from the zone name so the
+    same map always looks the same.
     """
     match zone_type:
         case ZoneType.PRIORITY:
-            return BuildingKind.BANK
+            return BuildingKind.CASTLE
         case ZoneType.RESTRICTED:
             return BuildingKind.FLOATING_ISLAND
         case ZoneType.BLOCKED:
             return BuildingKind.MYSTIC_FOREST
         case _:
-            return BuildingKind.SALOON
+            index = zlib.crc32(name.encode()) % len(NORMAL_KINDS)
+            return NORMAL_KINDS[index]
 
 
 class BuildingSprite:

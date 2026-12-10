@@ -26,6 +26,7 @@ class HeadGear(Enum):
     FEATHER_HOOD = auto()
     TIARA = auto()
     HORNS = auto()
+    PORTRAIT = auto()
 
 
 class Outfit(Enum):
@@ -87,6 +88,7 @@ class AttackStyle(Enum):
     DRAW_BOW = auto()
     BARRAGE = auto()
     DIVE = auto()
+    SCREAM = auto()
 
 
 class EffectKind(Enum):
@@ -109,6 +111,7 @@ class EffectKind(Enum):
     ARROW = auto()
     LIGHT = auto()
     DEMON = auto()
+    RUST = auto()
 
 
 @dataclass(frozen=True)
@@ -132,6 +135,9 @@ class CharacterSpec:
         attack: Attack body movement.
         effect: Attack visual effect.
         floating: True if the character hovers instead of walking.
+        portrait: Photo used as the head (path from the project
+            root), or None for a pixel art head.
+        weight: Relative chance to be picked by random_spec.
     """
 
     key: str
@@ -153,3 +159,5 @@ class CharacterSpec:
     attack: AttackStyle
     effect: EffectKind
     floating: bool = False
+    portrait: str | None = None
+    weight: float = 1.0
