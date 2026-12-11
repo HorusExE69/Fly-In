@@ -1,23 +1,9 @@
 import sys
-# from warnings import filterwarnings
-# from os import environ
-# environ['PYGAME_HIDE_SUPPORT_PROMPT'] = '1'
-
-# filterwarnings(
-#     "ignore",
-#     message=".*pkg_resources is deprecated as an API.*",
-#     category=UserWarning
-# )
-
-# import pygame
-
 
 from parsing import MapParser, ParseError
 from graph import Graph
 from simulation import Simulation
-from display.background import Background
-from display.layout import Layout
-
+from display import Game
 
 
 def main() -> None:
@@ -39,6 +25,13 @@ def main() -> None:
 
     for line in Simulation(graph).run():
         print(line)
+
+    sim = Simulation(graph)
+    lines = sim.run()
+    for line in lines:
+        print(line)
+    if "--no-visual" not in sys.argv:
+        Game(graph, sim.drones, lines).run()
 
 
 if __name__ == "__main__":

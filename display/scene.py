@@ -1,5 +1,6 @@
 from pygame import Surface
 from random import Random
+from math import pi, cos, sin
 
 from graph import Graph
 from display.layout import Layout
@@ -53,6 +54,9 @@ class Scene:
         
         self.__effects: list[Effect] = []
         
+        for sprite, target in zip(self.__sprites, self._targets()):
+            sprite.place(target)
+        
     
     def _pos(self, item: Zone | Connection) -> tuple[float, float]:
         if isinstance(item, Zone):
@@ -61,6 +65,31 @@ class Scene:
         bx, by = self.__layout.to_screen(item.zone_b)
         return ((ax + bx) / 2, (ay + by) / 2)
         
+    def _item(self, drone: Drone) -> Zone | Connection:
+        return drone.plan[min(self.__turn, len(drone.plan) - 1)]
+    
+    def _spread(self, center: tuple[float, float], k: int,
+                n: int) -> tuple[float, float]:
+        if n == 1:
+            return center
+        r = self.__layout.cell * 0.3
+        a = 2 * pi * k / n
+        return (center[0] + cos(a) * r,
+                center[1] + sin(a) * r * 0.4)
+                
+    def _targets(self) -> list[tuple[float, float]]:
+        groups: dict[str, list[int]] = {}
+        for i, drone in enumerate(self.__drones):
+            item = self._item(drone)
+            key = item.name if isinstance(item, Zone) else item.name()
+            groups.setdefault(key, []).append(i)
+        targets: list[tuple[float, float]] = [(0.0, 0.0)] * len(self.__drones)
+        for members in groups.values():
+            for k, i in enumerate(members):
+                center = self._pos(self._item(self.__drones[i]))
+                targets[i] = self._spread(center, k, len(members))
+        return targets
+        
     def update(self, dt: float) -> None:
         for b in self.__buildings:
             b.update(dt)
@@ -68,10 +97,8 @@ class Scene:
         if self.__clock >= self.__turn_time:
             self.__clock -= self.__turn_time
             self.__turn += 1
-            for drone, sprite in zip(self.__drones, self.__sprites):
-                if self.__turn < len(drone.plan):
-                    target = self._pos(drone.plan[self.__turn])
-                    sprite.move_to(target, self.__turn_time)
+            for sprite, target in zip(self.__sprites, self._targets()):
+                sprite.move_to(target, self.__turn_time)
         for s in self.__sprites:
             self.__effects += s.update(dt)
         for e in self.__effects:
@@ -95,3 +122,26 @@ class Scene:
             if s.contains(point):
                 s.attack()
                 return
+                
+    # Getters
+    
+    @property
+    def turn(self) -> int:
+        return self.__turn
+
+    @property
+    def last_turn(self) -> int:
+        return max(d.arrival_turn() for d in self.__drones)
+
+    def delivered(self) -> int:
+        return sum(1 for d in self.__drones if d.arrival_turn() <= self.__turn)
+
+    @property
+    def turn_time(self) -> float:
+        return self.__turn_time
+
+    # Setter turn_time
+    
+    @turn_time.setter
+    def turn_time(self, value: float) -> None:
+        self.__turn_time = max(0.2, min(3.0, value))
