@@ -59,7 +59,7 @@ class Zone:
     @property
     def zone_type(self) -> ZoneType:
         return self.__type
-        
+
     @property
     def color(self) -> str | None:
         return self.__color

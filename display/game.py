@@ -6,7 +6,12 @@ from display.scene import Scene
 
 
 class Game:
-    def __init__(self, graph: Graph, drones: list[Drone], lines: str):
+    def __init__(
+        self,
+        graph: Graph,
+        drones: list[Drone],
+        lines: list[str]
+    ) -> None:
         pygame.init()
         w, h = pygame.display.get_desktop_sizes()[0]
         self.__size = (w, h - 80)
@@ -18,12 +23,12 @@ class Game:
         self.__lines = lines
         self.__paused = False
         self.__nb_drones = len(drones)
-        
+
     def _text(self, text: str, pos: tuple[int, int],
               color: tuple[int, int, int]) -> None:
         img = self.__font.render(text, True, color)
         self.__screen.blit(img, pos)
-        
+
     def _hud(self) -> None:
         scene = self.__scene
         band = pygame.Surface((self.__size[0], 90))
@@ -34,18 +39,23 @@ class Game:
             status = "Terminé !"
         else:
             status = f"Tour {scene.turn} / {scene.last_turn}"
-        info = (f"{status}      Livrés {scene.delivered()} / {self.__nb_drones}"
-            f"      Vitesse {scene.turn_time:.1f} s/tour")
+        info = (
+            f"{status}      Livrés {scene.delivered()} / {self.__nb_drones}"
+            f"      Vitesse {scene.turn_time:.1f} s/tour"
+        )
         self._text(info, (16, 8), (255, 255, 255))
         t = scene.turn
         if 1 <= t <= len(self.__lines):
             self._text(self.__lines[t - 1], (16, 36), (255, 214, 102))
-        self._text("[Espace] pause  [Haut/Bas] vitesse  "
-                   "[Clic] attaque  [Echap] quitter", (16, 62), (180, 180, 180))
+        self._text(
+            "[Espace] pause  [Haut/Bas] vitesse  "
+            "[Clic] attaque  [Echap] quitter",
+            (16, 62),
+            (180, 180, 180)
+        )
         if self.__paused:
             self._text("PAUSE", (self.__size[0] - 110, 8), (255, 90, 90))
-                
-        
+
     def run(self) -> None:
         running = True
         while (running):
@@ -71,8 +81,3 @@ class Game:
             self._hud()
             pygame.display.flip()
         pygame.quit()
-        
-        
-        
-        
-        

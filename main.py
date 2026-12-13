@@ -1,4 +1,4 @@
-import sys
+from sys import argv, exit
 
 from parsing import MapParser, ParseError
 from graph import Graph
@@ -8,29 +8,29 @@ from display import Game
 
 def main() -> None:
     """Parse the map, plan the drones and print each turn."""
-    if len(sys.argv) != 2:
-        print("Usage: python3 main.py <map_file>")
-        sys.exit(1)
+
+    args = [a for a in argv[1:] if not a.startswith("--")]
+    if len(args) != 1:
+        print("Usage: python3 main.py <map_file> [--no-visual]")
+        exit(1)
+
     try:
-        data = MapParser().parse(sys.argv[1])
+        data = MapParser().parse(args[0])
     except (ParseError, OSError) as e:
         print(f"Error: {e}")
-        sys.exit(1)
+        exit(1)
 
     graph = Graph(data)
 
     if not graph.is_reachable():
         print("Error: no path from start to end")
-        sys.exit(1)
-
-    for line in Simulation(graph).run():
-        print(line)
+        exit(1)
 
     sim = Simulation(graph)
     lines = sim.run()
     for line in lines:
         print(line)
-    if "--no-visual" not in sys.argv:
+    if "--no-visual" not in argv:
         Game(graph, sim.drones, lines).run()
 
 
@@ -39,4 +39,4 @@ if __name__ == "__main__":
         main()
     except (ValueError, RuntimeError) as e:
         print(f"Error: {e}")
-        sys.exit(1)
+        exit(1)

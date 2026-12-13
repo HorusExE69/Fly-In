@@ -23,8 +23,8 @@ class Scene:
         zones = list(graph.zones.values())
         self.__layout = Layout(zones, size)
         self.__background = Background(self.__layout, zones, size,
-                                        graph.connections)
-        
+                                       graph.connections)
+
         self.__buildings: list[BuildingSprite] = []
         for z in zones:
             kind = kind_for_zone(z.zone_type, z.name)
@@ -35,10 +35,11 @@ class Scene:
                 role = Role.END
             else:
                 role = Role.NONE
-            
+
             pos = self.__layout.to_screen(z)
-            self.__buildings.append(BuildingSprite(kind, color, pos, self.__layout.scale, role))
-            
+            self.__buildings.append(BuildingSprite(
+                kind, color, pos, self.__layout.scale, role))
+
         rng = Random()
         self.__drones = drones
         self.__sprites: list[CharacterSprite] = []
@@ -47,27 +48,26 @@ class Scene:
             self.__sprites.append(
                 CharacterSprite(random_spec(rng), self.__layout.scale, start)
             )
-            
+
         self.__turn: int = 0
         self.__clock: float = 0.0
         self.__turn_time: float = 1.0
-        
+
         self.__effects: list[Effect] = []
-        
+
         for sprite, target in zip(self.__sprites, self._targets()):
             sprite.place(target)
-        
-    
+
     def _pos(self, item: Zone | Connection) -> tuple[float, float]:
         if isinstance(item, Zone):
             return self.__layout.to_screen(item)
         ax, ay = self.__layout.to_screen(item.zone_a)
         bx, by = self.__layout.to_screen(item.zone_b)
         return ((ax + bx) / 2, (ay + by) / 2)
-        
+
     def _item(self, drone: Drone) -> Zone | Connection:
         return drone.plan[min(self.__turn, len(drone.plan) - 1)]
-    
+
     def _spread(self, center: tuple[float, float], k: int,
                 n: int) -> tuple[float, float]:
         if n == 1:
@@ -76,7 +76,7 @@ class Scene:
         a = 2 * pi * k / n
         return (center[0] + cos(a) * r,
                 center[1] + sin(a) * r * 0.4)
-                
+
     def _targets(self) -> list[tuple[float, float]]:
         groups: dict[str, list[int]] = {}
         for i, drone in enumerate(self.__drones):
@@ -89,7 +89,7 @@ class Scene:
                 center = self._pos(self._item(self.__drones[i]))
                 targets[i] = self._spread(center, k, len(members))
         return targets
-        
+
     def update(self, dt: float) -> None:
         for b in self.__buildings:
             b.update(dt)
@@ -104,8 +104,7 @@ class Scene:
         for e in self.__effects:
             e.update(dt)
         self.__effects = [e for e in self.__effects if e.alive]
-        
-                        
+
     def draw(self, screen: Surface) -> None:
         self.__background.draw(screen)
         for s in self.__sprites:
@@ -116,15 +115,15 @@ class Scene:
             t.draw(screen)
         for e in self.__effects:
             e.draw(screen)
-    
+
     def click(self, point: tuple[int, int]) -> None:
         for s in sorted(self.__sprites, key=lambda s: s.pos[1], reverse=True):
             if s.contains(point):
                 s.attack()
                 return
-                
+
     # Getters
-    
+
     @property
     def turn(self) -> int:
         return self.__turn
@@ -141,7 +140,7 @@ class Scene:
         return self.__turn_time
 
     # Setter turn_time
-    
+
     @turn_time.setter
     def turn_time(self, value: float) -> None:
         self.__turn_time = max(0.2, min(3.0, value))

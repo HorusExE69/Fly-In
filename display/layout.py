@@ -2,9 +2,9 @@ from models import Zone
 
 
 class Layout:
-    
+
     MAX_SCALE = 2
-    
+
     def __init__(
         self, zones: list[Zone],
         size: tuple[int, int],
@@ -18,7 +18,7 @@ class Layout:
 
         self.__scale: int = 1
 
-        for s in range(self.MAX_SCALE, 0, -1) :
+        for s in range(self.MAX_SCALE, 0, -1):
             if self._cell_x(s, size) >= 75 * s:
                 self.__scale = s
                 break
@@ -36,7 +36,7 @@ class Layout:
     @staticmethod
     def _margins(scale: int) -> tuple[int, int, int]:
         return 40 * scale + 10, 70 * scale + 10, 15 * scale + 10
-    
+
     def _cell_x(self, scale: int, size: tuple[int, int]) -> float:
         side, _, _ = self._margins(scale)
         return (size[0] - 2 * side) / self.__span_x

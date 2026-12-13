@@ -20,7 +20,7 @@ class Background:
         grass = self.__lib.frames("ground/grass", "variants", layout.scale)
         self.__surface = tile_surface(size, grass, Random(1),
                                       [8, 8, 8, 8, 1, 1])
-        
+
         self._paint_paths(layout, connections, size)
 
         rng = Random(1)
@@ -41,7 +41,7 @@ class Background:
 
     def draw(self, screen: Surface) -> None:
         screen.blit(self.__surface, (0, 0))
-    
+
     def _paint_paths(
         self,
         layout: Layout,
@@ -50,7 +50,7 @@ class Background:
     ) -> None:
         s = layout.scale
         small = (size[0] // s, size[1] // s)
-        
+
         mask = Surface(small, SRCALPHA)
         for conn in connections:
             ax, ay = layout.to_screen(conn.zone_a)
@@ -60,11 +60,11 @@ class Background:
             draw.circle(mask, (255, 255, 255, 255), a, 4)
             draw.circle(mask, (255, 255, 255, 255), b, 4)
         mask = transform.scale(mask, size)
-        
+
         dirt = self.__lib.frames("ground/dirt", "idle", s)
         paint = tile_surface(size, dirt).convert_alpha()
-        
+
         paint.blit(mask, (0, 0), special_flags=BLEND_RGBA_MULT)
-        
+
         self.__surface.blit(paint,  (0, 0))
         self.__mask = mask

@@ -97,7 +97,7 @@ class Graph:
     @property
     def adjacency(self) -> dict[str, list[Connection]]:
         return self.__adjacency
-    
+
     @property
     def connections(self) -> list[Connection]:
         return self.__connection

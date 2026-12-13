@@ -8,8 +8,7 @@ filterwarnings(
     category=UserWarning
 )
 
-import pygame
+from display.game import Game  # noqa: E402
 
-from display.game import Game
 
 __all__ = ["Game"]
