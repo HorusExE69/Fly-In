@@ -23,8 +23,20 @@ env/
 # OS
 .DS_Store
 
-map/*
-generator/*
+# Map Custom test maps (not from the subject)
+map/01_linear_path.txt 
+map/01_long_detour_trap.txt 
+map/02_triangular_matching.txt 
+map/07_octopus_cut.txt 
+map/diamond.txt 
+map/example.txt 
+map/fast_path_trap.txt 
+map/hourglass.txt 
+map/priority_optimization.txt 
+map/spiral.txt
+map/test_display.txt
 
+
+generator/*
 test.png
 test_bg.py
