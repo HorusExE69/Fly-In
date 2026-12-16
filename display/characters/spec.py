@@ -89,6 +89,7 @@ class AttackStyle(Enum):
     BARRAGE = auto()
     DIVE = auto()
     SCREAM = auto()
+    BLUSH = auto()
 
 
 class EffectKind(Enum):
@@ -112,6 +113,7 @@ class EffectKind(Enum):
     LIGHT = auto()
     DEMON = auto()
     RUST = auto()
+    HEARTS = auto()
 
 
 @dataclass(frozen=True)

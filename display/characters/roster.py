@@ -1,4 +1,4 @@
-"""The 17 characters a drone can be drawn as."""
+"""Every character a drone can be drawn as."""
 
 import random
 
@@ -171,6 +171,16 @@ ROSTER: tuple[CharacterSpec, ...] = (
         Extra.NONE, (0, 0, 0),
         AttackStyle.SCREAM, EffectKind.RUST,
         portrait="generator/portraits/creator.png", weight=1,
+    ),
+    CharacterSpec(
+        "charmer", "Le Charmeur",
+        (230, 185, 160), (150, 115, 80), (70, 60, 50),
+        Outfit.TUNIC, (32, 32, 38), (235, 235, 235), (25, 25, 30),
+        HeadGear.PORTRAIT, (150, 115, 80),
+        WeaponKind.FISTS, (230, 185, 160), (255, 110, 150),
+        Extra.NONE, (0, 0, 0),
+        AttackStyle.BLUSH, EffectKind.HEARTS,
+        portrait="generator/portraits/charmer.png", weight=1,
     ),
 )
 

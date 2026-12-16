@@ -1,4 +1,4 @@
-"""The 17 attack effects, one per character.
+"""Attack effects, one per character.
 
 Effects work in art pixels relative to the character's feet, for a
 character facing right; the base class mirrors and scales them.
@@ -881,6 +881,59 @@ class RustLines(Effect):
             surface.blit(img, (int(left), int(y - img.get_height() / 2)))
 
 
+class Hearts(Effect):
+    """Pixel hearts floating up above a blushing head."""
+
+    DURATION = 1.8
+    EMIT = 1.2
+    HEAD = (0.0, -34.0)
+    BIG = (".XX.XX.", "XXXXXXX", "XXXXXXX", ".XXXXX.", "..XXX..",
+           "...X...")
+    SMALL = (".X.X.", "XXXXX", ".XXX.", "..X..")
+    COLORS = ((255, 70, 110), (255, 120, 160), (235, 40, 80))
+
+    def __init__(self, owner: Owner, scale: int, color: Color) -> None:
+        """Pop a first heart; more follow over time."""
+        super().__init__(owner, scale, color)
+        self.__hearts: list[list[float]] = []
+        self._spawn_heart()
+
+    def _spawn_heart(self) -> None:
+        """Add a heart: [x, y, speed, phase, age, life, color]."""
+        self.__hearts.append([
+            self.HEAD[0] + self._rand(-12, 12),
+            self.HEAD[1] + self._rand(-2, 3),
+            self._rand(9, 16), self._rand(0, 2 * math.pi), 0.0,
+            self._rand(0.9, 1.3),
+            float(self._rng.randrange(len(self.COLORS))),
+        ])
+
+    def _step(self, dt: float) -> None:
+        if self._age < self.EMIT:
+            for _ in range(self._every(dt, 0.22)):
+                self._spawn_heart()
+        for h in self.__hearts:
+            h[1] -= h[2] * dt
+            h[4] += dt
+        self.__hearts = [h for h in self.__hearts if h[4] < h[5]]
+
+    def _render(self, surface: pygame.Surface) -> None:
+        for x, y, _, phase, age, life, color in self.__hearts:
+            k = age / life
+            small = age < 0.1 or k > 0.75
+            shape = self.SMALL if small else self.BIG
+            half = len(shape[0]) // 2
+            wx = x + math.sin(phase + age * 6) * 2
+            fill = self.COLORS[int(color)]
+            for row, line in enumerate(shape):
+                for col, c in enumerate(line):
+                    if c == "X":
+                        self._dot(surface, wx + col - half, y + row - half,
+                                  fill, 1, Blend.SOLID)
+            if not small:
+                self._dot(surface, wx - 2, y - 2, WHITE, 1, Blend.SOLID)
+
+
 EFFECTS: dict[EffectKind, type[Effect]] = {
     EffectKind.ICE: IceWave,
     EffectKind.FIRE: Fireball,
@@ -900,6 +953,7 @@ EFFECTS: dict[EffectKind, type[Effect]] = {
     EffectKind.LIGHT: LightBarrage,
     EffectKind.DEMON: DemonImpact,
     EffectKind.RUST: RustLines,
+    EffectKind.HEARTS: Hearts,
 }
 
 

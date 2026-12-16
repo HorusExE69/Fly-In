@@ -533,6 +533,45 @@
     ],
     "res": 1
   },
+  "character/charmer": {
+    "anchor": [
+      20,
+      39
+    ],
+    "anims": {
+      "attack": {
+        "event": 2,
+        "fps": 8.0,
+        "frames": 14,
+        "loop": false,
+        "row": 3
+      },
+      "idle": {
+        "fps": 7.0,
+        "frames": 8,
+        "loop": true,
+        "row": 0
+      },
+      "run": {
+        "fps": 15.0,
+        "frames": 8,
+        "loop": true,
+        "row": 2
+      },
+      "walk": {
+        "fps": 10.0,
+        "frames": 8,
+        "loop": true,
+        "row": 1
+      }
+    },
+    "file": "characters/charmer.png",
+    "frame": [
+      120,
+      132
+    ],
+    "res": 3
+  },
   "character/creator": {
     "anchor": [
       20,
